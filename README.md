@@ -1,5 +1,7 @@
 # JavaFX アプリ開発
 ### プロジェクト名：FinalProject
+##実行条件
+本アプリはsteam、vtubestadioが入っているのが条件です
 ## 概要
 steam版のVtube StadioをJavaFX側で操作、管理できるようにする
 ## 🛠開発環境・技術スタック
