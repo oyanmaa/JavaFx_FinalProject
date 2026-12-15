@@ -1,9 +1,9 @@
 # JavaFX アプリ開発
 ### プロジェクト名：FinalProject
 ## 実行条件
-本アプリはsteam、vtubestadioが入っているのが条件です
+本アプリはsteamでのVtubeStadioがダウンロードされているのが条件となります。
 ## 概要
-steam版のVtube StadioをJavaFX側で操作、管理できるようにする
+steam版のVtube StadioをJavaFX側で操作、管理できるようにする。
 ## 🛠開発環境・技術スタック
 | 分類 | 技術 / ツール | バージョン |
 | :--- | :--- | :--- |
@@ -26,34 +26,33 @@ Vtube StadioとJavaFXの両方を立ち上げて確認する
 ## 外部リンク
 [Vtube Stadioとは](https://denchisoft.com/)
 ## ディレクトリ構成 (Directory Structure)
+## ディレクトリ構成 (Directory Structure)
 
 ```text
-.
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/example/vtsapp/
-│       │       ├── HelloApplication.java      # アプリケーション起動エントリポイント (Main)
-│       │       ├── VTSClient.java             # VTube StudioとのWebSocket通信・認証管理 (共通)
-│       │       │
-│       │       ├── LoginController.java        # 接続・ログイン画面の制御 Controller
-│       │       ├── HomeController.java         # メインホーム画面（全体フレーム・ナビゲーション）Controller
-│       │       │
-│       │       ├── EmotionController.java      # [カテゴリ] 表情切り替え操作用 Controller
-│       │       ├── ClothesController.java      # [カテゴリ] 衣装切り替え操作用 Controller
-│       │       └── AccessoriesController.java  # [カテゴリ] アクセサリー・小物着脱操作用 Controller
-│       │
-│       └── resources/
-│           └── com/example/vtsapp/
-│               ├── login-view.fxml             # 接続・ポート指定・ログイン画面レイアウト
-│               ├── home-view.fxml              # メインホーム画面（全体フレーム・ヘッダー/フッター）レイアウト
-│               │
-│               ├── emotion.fxml                # 表情操作パネル用レイアウト
-│               ├── clothes.fxml                # 衣装操作パネル用レイアウト
-│               ├── accessories.fxml            # アクセサリー・小物操作パネル用レイアウト
-│               │
-│               └── img/                        # アプリ内で使用する静的画像リソース
-│                   └── icon.png
-│
-├── pom.xml                                     # Maven依存関係設定 (JavaFX, Gson, WebSocket等)
-└── README.md                                   # プロジェクトドキュメント
+FinalProject/
+├── pom.xml                                        # Maven依存関係設定 (JavaFX, ControlsFX, WebSocket, Gson)
+├── README.md                                      # プロジェクトドキュメント
+└── src/
+    └── main/
+        ├── java/
+        │   └── com/example/finalproject/          # Javaソースコード
+        │       ├── HelloApplication.java          # アプリ起動エントリポイント (Main)
+        │       ├── VTSClient.java                 # VTube StudioとのWebSocket通信・認証・API送信
+        │       ├── SceneManager.java              # 画面遷移・履歴管理（戻るボタン対応）
+        │       ├── BaseController.java            # 全画面共通の親コントローラー（VTSClient受け渡し）
+        │       │
+        │       ├── LoginController.java           # ログイン・VTS接続画面の制御
+        │       ├── HomeController.java            # メインホーム画面（ナビゲーションメニュー）の制御
+        │       ├── EmotionController.java         # 表情切り替えページ（ラジオボタン排他制御）
+        │       └── OutfitController.java          # 衣装＆アクセサリー統合ページ（トグルスイッチ制御）
+        │
+        └── resources/
+            └── com/example/finalproject/          # FXMLレイアウト・画像リソース
+                ├── login-view.fxml                # ログイン画面レイアウト
+                ├── home-view.fxml                 # ホーム画面レイアウト
+                ├── expression-view.fxml           # 表情切り替え画面レイアウト
+                ├── outfit-view.fxml               # 衣装＆アクセサリー統合画面レイアウト
+                │
+                └── img/                           # 静的画像リソース
+                    └── icon.png                   # アプリアイコン
+```
