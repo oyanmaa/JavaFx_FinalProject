@@ -26,7 +26,6 @@ Vtube StadioとJavaFXの両方を立ち上げて確認する
 ## 外部リンク
 [Vtube Stadioとは](https://denchisoft.com/)
 ## ディレクトリ構成 (Directory Structure)
-## ディレクトリ構成 (Directory Structure)
 
 ```text
 FinalProject/
