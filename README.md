@@ -1,5 +1,13 @@
 # JavaFX アプリ開発
 ### プロジェクト名：FinalProject
+## 必須仕様と使用場所
+- 画面遷移 → 管理画面を切り替えることで実装
+- AddListener → EmotionController、Clothes_AccessoriesControllerのトグルスイッチで実装
+- データ取得 → VtubeStadioと接続
+- レスポンスの解析 → VtubeStadioからデータの情報を引っ張ってくる(アクセサリー、服のon、off)
+- 画面表示 → モデルの名前の表示
+- エラーハンドリング → 画面の右上に通信状況を表示
+- Dialog → ログアウト時に確認画面を表示
 ## 実行条件
 本アプリはsteamでのVtubeStadioがダウンロードされているのが条件となります。
 ## 概要
@@ -43,7 +51,7 @@ FinalProject/
         │       ├── LoginController.java           # ログイン・VTS接続画面の制御
         │       ├── HomeController.java            # メインホーム画面（ナビゲーションメニュー）の制御
         │       ├── EmotionController.java         # 表情切り替えページ（ラジオボタン排他制御）
-        │       └── OutfitController.java          # 衣装＆アクセサリー統合ページ（トグルスイッチ制御）
+        │       └── Clothes_AccessoriesController.java          # 衣装＆アクセサリー統合ページ（トグルスイッチ制御）
         │
         └── resources/
             └── com/example/finalproject/          # FXMLレイアウト・画像リソース
